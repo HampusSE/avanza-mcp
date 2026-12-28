@@ -1,0 +1,35 @@
+name: Felrapport
+description: Beskriv ett reproducerbart fel med påhittade värden
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Det här är ett offentligt ärende. Rapportera säkerhetsfel privat till projektägaren.
+        Skicka aldrig länkar till panelen, loggar, bankbilder, nycklar, personuppgifter eller kontoinformation.
+  - type: input
+    id: version
+    attributes:
+      label: Version och miljö
+      placeholder: Avanza MCP 0.10.0, Windows 11, Node.js 24, Chrome, demo
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Hur går felet att återskapa?
+      description: Använd demokontot och fiktiva siffror. Utelämna länkar och skärmbilder.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Vad hände och vad väntade du dig?
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Kontroll före publicering
+      options:
+        - label: Jag har utelämnat alla personuppgifter, kontouppgifter, nycklar, loggar och privata länkar.
+          required: true

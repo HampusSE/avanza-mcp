@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Avanza MCP · Dela med Codex</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6f4;
+        color: #142e26;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+      }
+      main {
+        width: min(94vw, 568px);
+        margin: 32px auto;
+      }
+      article {
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid #dce5df;
+        background: white;
+        box-shadow: 0 12px 40px #13392b09;
+      }
+      header,
+      section {
+        padding: 32px;
+      }
+      header {
+        background: #093e33;
+        color: white;
+      }
+      header div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 650;
+        font-size: 18px;
+      }
+      small {
+        margin-left: auto;
+        color: #aeefc9;
+        background: #ffffff12;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 550;
+      }
+      h1 {
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.9px;
+        margin: 28px 0 0;
+      }
+      p {
+        margin: 0 0 16px;
+      }
+      #detail,
+      footer {
+        font-size: 14px;
+        color: #51665e;
+      }
+      #detail {
+        margin-bottom: 24px;
+      }
+      fieldset {
+        min-width: 0;
+        border: 1px solid #c0d8cc;
+        border-radius: 12px;
+        padding: 12px;
+      }
+      fieldset label {
+        display: block;
+        margin: 6px 0;
+      }
+      fieldset br {
+        display: none;
+      }
+      .dates {
+        background: #f0f7f3;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 14px;
+      }
+      #scope:not(:has(#history:checked)) .dates {
+        display: none;
+      }
+      #readChecks {
+        background: #e5f4ed;
+        color: #134739;
+        border: 1px solid #8eb6a7;
+        font-size: 14px;
+        padding: 10px;
+        margin-bottom: 12px;
+      }
+      .dates input {
+        font: inherit;
+        padding: 5px;
+        border: 1px solid #9db8a9;
+        border-radius: 6px;
+        max-width: 100%;
+      }
+      button {
+        display: block;
+        width: 100%;
+        padding: 14px 20px;
+        margin-top: 8px;
+        font: inherit;
+        font-weight: 600;
+        color: white;
+        background: #00694f;
+        cursor: pointer;
+        border: 0;
+        border-radius: 12px;
+        overflow-wrap: anywhere;
+      }
+      button:hover {
+        background: #064d3c;
+      }
+      button[data-confirm] {
+        position: sticky;
+        bottom: 8px;
+        background: #103c32;
+        box-shadow: 0 0 0 4px white;
+      }
+      #options button {
+        scroll-margin-block: 12px 88px;
+      }
+      button:focus-visible {
+        outline: 3px solid #225fc5;
+        outline-offset: 3px;
+      }
+      #cancel {
+        color: #315249;
+        background: #edf3f0;
+      }
+      footer {
+        text-align: center;
+        margin-top: 16px;
+      }
+      @media (max-width: 500px) {
+        header,
+        section {
+          padding: 24px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+        header div {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <header>
+          <div>
+            <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+              <rect width="36" height="36" rx="11" fill="#c1f5d6" />
+              <path
+                d="M7 25 16 10h4l-9 15zm8 0 7.5-12.5L30 25h-5l-2.5-4.5-2.7 4.5z"
+                fill="#074738"
+              />
+            </svg>
+            Avanza MCP
+            <small>Endast läsning</small>
+          </div>
+          <h1 id="title">Dela portföljen med Codex</h1>
+        </header>
+        <section aria-live="polite">
+          <p id="lead">
+            Logga in med BankID hos Avanza. Vi öppnar kontoöversikten och innehaven automatiskt.
+            Dela kassa, innehav, instrument-id, värden, utveckling och inköpsuppgifter för valda
+            konton i högst 15 minuter. Välj bara egna konton. Anslutningen saknar orderverktyg.
+          </p>
+          <p id="detail">
+            Uppgifterna kan skickas till AI-tjänsten när du ställer frågor. Avanzas villkor
+            förbjuder automatiska verktyg. Fortsätt bara om du har särskilt tillstånd.
+            <strong id="audience"></strong>
+          </p>
+          <fieldset id="scope">
+            <legend>Extra läsning under denna delning</legend>
+            <button type="button" id="readChecks">
+              Välj läsprov · 32 dagar, listor och procentkontroll
+            </button>
+            <span id="dateError" role="alert"></span>
+            <label
+              ><input id="history" type="checkbox" /> Synliga transaktioner och utdelningar för
+              valda konton</label
+            >
+            <div class="dates">
+              Lämna datumen tomma för en synlig sida. Ett eget intervall kan omfatta högst 186
+              dagar. Programmet väljer automatiskt perioder på upp till 31 dagar i Avanza, högst
+              åtta vyer inklusive uppdelningar.
+              <label>Från <input type="date" id="from" /></label>
+              <label>Till <input type="date" id="to" /></label>
+            </div>
+            <label
+              ><input id="partial" type="checkbox" /> Tillåt delhistorik om perioden inte kan
+              väljas. Visa bara rader inom både mitt datumval och bankens första svar.</label
+            >
+            <br /><label
+              ><input id="lists" type="checkbox" /> Öppna och läs mina bevakningslistor automatiskt,
+              utan listnamn</label
+            >
+            <br /><label
+              ><input id="visibleList" type="checkbox" /> Om listorna är valda men inget känt
+              listanrop syns, läs endast synliga instrument-id i en tydlig listtabell. Urvalet är
+              alltid ofullständigt.</label
+            >
+            <br /><label
+              ><input id="scale" type="checkbox" /> Kontrollera procentskalan automatiskt för första
+              valda kontot om underlag finns. En separat översiktsflik kan växla mellan
+              perioder.</label
+            >
+            <br /><label
+              ><input id="positions" type="checkbox" /> Stäm av antal, värde, GAV och kostnad för
+              första valda kontot i den öppna innehavsvyn. Visa endast resultatkoder från
+              kontrollen.</label
+            >
+            <br /><label
+              ><input id="repeatPositions" type="checkbox" /> Läs innehav en gång till för första
+              valda kontot om det har innehav. Jämför antal och värde i minnet. Visa bara
+              kontrollens status.</label
+            >
+            <br /><label><input id="multiple" type="checkbox" /> Välj flera konton</label>
+          </fieldset>
+          <div id="options"></div>
+          <button id="cancel">Avbryt</button>
+        </section>
+      </article>
+      <footer>Lokalt på din dator · Fristående från Avanza Bank</footer>
+    </main>
+  </body>
+</html>

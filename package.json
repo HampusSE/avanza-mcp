@@ -1,0 +1,54 @@
+{
+  "name": "avanza-mcp",
+  "version": "0.10.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HampusSE/avanza-mcp.git"
+  },
+  "type": "module",
+  "description": "Fristående MCP-servrar för Avanza. Marknad, portfölj, bevakning och valbara limitorder.",
+  "engines": {
+    "node": ">=24.14"
+  },
+  "scripts": {
+    "start": "node src/start.ts",
+    "demo": "node src/start.ts --mode manual",
+    "check:portfolio": "node src/check-portfolio.ts",
+    "check:bankid": "node src/check-bankid.ts",
+    "check:site": "node src/check-site.ts",
+    "check:figures": "node src/check-figures.ts",
+    "check:market": "node src/check-market.ts",
+    "connect": "node src/share.ts",
+    "codex:read": "node src/codex.ts",
+    "codex:market": "node src/market.ts",
+    "mcp": "node src/mcp.ts",
+    "config": "node src/config.ts",
+    "test": "node --test tests/*.test.ts",
+    "test:chrome": "node --test --test-concurrency=1 tests/browser.ts tests/onboarding.ts tests/quote-browser.ts",
+    "check:closed": "node --test --test-name-pattern=\"B0[234]|B1[16]|A0[458]|A16|H0[23]|H1[346]|F0[89]|P0[45]|P16\" tests/*.test.ts tests/browser.ts",
+    "check:readiness": "npm run check && npm run test:chrome",
+    "check": "tsc --noEmit && node --check public/panel.js && prettier --check . && npm test",
+    "format": "prettier --write .",
+    "example": "node examples/portfolio.ts",
+    "doctor": "node src/doctor.ts"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "10.0.3",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "playwright-core": "1.66.1",
+    "tough-cookie": "6.1.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "trailingComma": "all"
+  }
+}

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Aktieanalys · Avanza MCP</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #112f29;
+        --soft: #516a62;
+        --line: #dce7e1;
+        --up: #007457;
+        --down: #b54134;
+        --blue: #4868b9;
+        --orange: #b1771d;
+        font:
+          15px/1.5 "Segoe UI",
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      body {
+        margin: 0;
+        background: #f3f6f4;
+      }
+      header {
+        background: #073c33;
+        color: white;
+      }
+      main,
+      nav {
+        max-width: 1280px;
+        margin: auto;
+        padding: 0 32px;
+      }
+      nav,
+      .row,
+      .keys {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      nav {
+        min-height: 70px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      nav span {
+        font-size: 14px;
+        color: #d4ede4;
+        font-weight: 400;
+      }
+      nav b {
+        margin-left: auto;
+        font-size: 13px;
+        font-weight: 500;
+        border: 1px solid #6c978b;
+        border-radius: 20px;
+        padding: 4px 13px;
+        color: #dcffeb;
+      }
+      #summary {
+        padding: 24px 0 22px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.15;
+        letter-spacing: -0.9px;
+        font-weight: 650;
+      }
+      h2 {
+        font-size: 17px;
+        font-weight: 650;
+      }
+      p,
+      small,
+      dt,
+      footer {
+        font-size: 13px;
+        color: var(--soft);
+      }
+      #summary p {
+        margin-top: 7px;
+      }
+      .price {
+        text-align: right;
+      }
+      #price {
+        font-size: 30px;
+        font-weight: 650;
+        line-height: 1;
+      }
+      #change {
+        font-weight: 600;
+        font-size: 16px;
+        margin-left: 10px;
+      }
+      .pos {
+        color: var(--up);
+      }
+      .neg {
+        color: var(--down);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 292px;
+        gap: 18px;
+      }
+      article {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        background: #fff;
+        min-width: 0;
+      }
+      .row {
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .tabs {
+        display: flex;
+        padding: 3px;
+        border-radius: 10px;
+        background: #eef3f1;
+        gap: 2px;
+      }
+      button {
+        color: var(--soft);
+        border: 0;
+        background: none;
+        font:
+          600 13px "Segoe UI",
+          sans-serif;
+        min-height: 34px;
+        cursor: pointer;
+        padding: 0 11px;
+        border-radius: 8px;
+      }
+      button[aria-pressed="true"] {
+        color: var(--ink);
+        background: white;
+        box-shadow: 0 1px 3px #07281e22;
+      }
+      .keys {
+        font-size: 12px;
+        color: var(--soft);
+        height: 34px;
+        gap: 15px;
+      }
+      .keys span:before {
+        content: "";
+        display: inline-block;
+        background: var(--blue);
+        width: 16px;
+        height: 2px;
+        margin: 0 6px 3px 0;
+      }
+      .keys span + span:before {
+        background: var(--orange);
+      }
+      #cursor {
+        min-height: 22px;
+        margin-top: 3px;
+        font-size: 13px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 330px;
+        touch-action: pan-y;
+        cursor: crosshair;
+      }
+      .stats {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin: 12px 0 0;
+      }
+      dd {
+        font-weight: 600;
+        margin: 0;
+      }
+      .stats dd {
+        font-size: 18px;
+        margin-top: 4px;
+      }
+      aside article {
+        height: 100%;
+      }
+      aside h2:not(:first-child) {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        margin-top: 18px;
+      }
+      aside dl {
+        margin: 10px 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 10px;
+      }
+      aside dd {
+        text-align: right;
+      }
+      footer {
+        padding: 17px 0 20px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        main,
+        nav {
+          padding: 0 16px;
+        }
+        .price {
+          text-align: left;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        #summary {
+          align-items: flex-start;
+        }
+        nav span {
+          display: none;
+        }
+        nav {
+          gap: 8px;
+          font-size: 16px;
+        }
+        article {
+          padding: 16px;
+        }
+        canvas {
+          height: 284px;
+        }
+        #cursor {
+          min-height: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#b9f4d3" />
+          <path d="M6 22 14 9h4l-8 13zm8 0 6-10 6 10h-4l-2-3-2 3z" fill="#073c33" />
+        </svg>
+        Avanza MCP <span> / &nbsp; Aktieanalys</span><b id="state"></b>
+      </nav>
+    </header>
+    <main>
+      <section id="summary">
+        <div>
+          <h1 id="name"></h1>
+          <p id="venue"></p>
+        </div>
+        <div class="price">
+          <strong id="price"></strong><span id="change"></span>
+          <p id="last"></p>
+        </div>
+      </section>
+      <div class="layout">
+        <article>
+          <div class="row">
+            <h2 id="period"></h2>
+            <div class="tabs">
+              <button id="line" aria-pressed="true">Linje</button
+              ><button id="candle" aria-pressed="false">Staplar</button>
+            </div>
+          </div>
+          <div class="keys"><span>SMA 5</span><span>SMA 20</span></div>
+          <canvas
+            id="chart"
+            role="img"
+            aria-label="Kurs och omsatt volym. Bläddra med piltangenterna."
+            tabindex="0"
+          ></canvas>
+          <p id="cursor" aria-live="polite"></p>
+          <dl class="stats" id="stats"></dl>
+        </article>
+        <aside>
+          <article>
+            <h2>Teknisk analys</h2>
+            <dl id="tech"></dl>
+            <h2>Bolagsdata</h2>
+            <dl id="figures"></dl>
+            <small id="date"></small>
+          </article>
+        </aside>
+      </div>
+      <footer>
+        <span id="source"></span><span>Ögonblicksbild · Svensk tid · Endast analys</span>
+      </footer>
+    </main>
+    <script type="application/json" id="stock-data">
+      __DATA__
+    </script>
+    <script>
+      const data = JSON.parse(document.getElementById("stock-data").textContent);
+      const { bars, indicators: a, quote: q, fundamentals: f } = data;
+      const el = (id) => document.getElementById(id);
+      const text = (id, value) => (el(id).textContent = value);
+      const fmt = (n, d = 2) =>
+        n == null
+          ? "–"
+          : n.toLocaleString("sv-SE", { minimumFractionDigits: d, maximumFractionDigits: d });
+      const percent = (n) => (n == null ? "–" : fmt(n) + " %");
+      const when = (t) =>
+        new Date(t).toLocaleString("sv-SE", {
+          timeZone: "Europe/Stockholm",
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      const fill = (id, rows) => {
+        for (const [k, v] of rows) {
+          const dt = document.createElement("dt"),
+            dd = document.createElement("dd");
+          dt.textContent = k;
+          dd.textContent = v;
+          el(id).append(dt, dd);
+        }
+      };
+      text("name", data.name);
+      text("venue", [data.ticker, data.exchange, data.mic].filter(Boolean).join("  ·  "));
+      text("price", fmt(q.last) + " " + data.currency);
+      text(
+        "change",
+        q.changePercent == null
+          ? ""
+          : (q.changePercent > 0 ? "+" : "") + percent(q.changePercent) + " på dagen",
+      );
+      el("change").className = q.changePercent < 0 ? "neg" : "pos";
+      text("last", "Senaste avslut " + when(q.timeOfLast));
+      text(
+        "state",
+        {
+          closed: "Börsen stängd",
+          realtime: "Realtid vid hämtning",
+          stale: "Äldre kurs",
+          unverified: "Ej verifierad realtid",
+          unknown: "Okänd handelsstatus",
+        }[data.freshness],
+      );
+      const periods = {
+        today: "Handelsdag",
+        one_week: "1 vecka",
+        one_month: "1 månad",
+        three_months: "3 månader",
+        six_months: "6 månader",
+        one_year: "1 år",
+        three_years: "3 år",
+        five_years: "5 år",
+      };
+      text(
+        "period",
+        periods[data.period] +
+          " · " +
+          bars.length +
+          " " +
+          ({ minute: "minutstaplar", hour: "timstaplar", day: "dagsstaplar", week: "veckostaplar" }[
+            data.resolution
+          ] ?? "staplar"),
+      );
+      fill("stats", [
+        ["Från öppning", percent(a.changePct)],
+        ["Högst", fmt(a.high)],
+        ["Lägst", fmt(a.low)],
+        ["Största nedgång", percent(a.maxDrawdownPct)],
+      ]);
+      fill("tech", [
+        ["SMA 5", fmt(a.sma5)],
+        ["SMA 20", fmt(a.sma20)],
+        ["SMA 50", fmt(a.sma50)],
+        ["RSI 14", fmt(a.rsi14)],
+        ["MACD", fmt(a.macd?.line)],
+        ["Signallinje", fmt(a.macd?.signal)],
+        ["ATR 14", fmt(a.atr14)],
+      ]);
+      fill("figures", [
+        ["P/E", fmt(f?.priceEarningsRatio)],
+        ["P/B", fmt(f?.priceBookRatio)],
+        ["P/S", fmt(f?.priceSalesRatio)],
+        [
+          "Direktavkastning",
+          f?.ordinaryDirectYield != null ? percent(f.ordinaryDirectYield * 100) : "–",
+        ],
+        [
+          "Avkastning på eget kapital",
+          f?.returnOnEquity != null ? percent(f.returnOnEquity * 100) : "–",
+        ],
+      ]);
+      text("date", f?.reportDate ? "Rapportdatum " + f.reportDate : "Rapportdatum saknas");
+      text("source", "Källa Avanza · Orderbok " + data.book + " · Hämtad " + when(data.retrieved));
+      const c = el("chart"),
+        ctx = c.getContext("2d");
+      let candles = false,
+        cursor = null;
+      const avg = (n) =>
+        bars.map((b, i) =>
+          i < n - 1 ? null : bars.slice(i - n + 1, i + 1).reduce((s, t) => s + t.close, 0) / n,
+        );
+      const ma5 = avg(5),
+        ma20 = avg(20);
+      const lo = Math.min(...bars.map((p) => p.low)),
+        hi = Math.max(...bars.map((p) => p.high)),
+        span = hi - lo || 1;
+      const vmax = Math.max(1, ...bars.map((p) => p.totalVolumeTraded || 0));
+      function draw() {
+        const w = c.clientWidth,
+          h = c.clientHeight,
+          k = window.devicePixelRatio || 1;
+        c.width = w * k;
+        c.height = h * k;
+        ctx.scale(k, k);
+        ctx.font = "12px Segoe UI, sans-serif";
+        const right = w - 66,
+          base = h - 86,
+          dx = (right - 5) / bars.length;
+        const X = (i) => 5 + dx * (i + 0.5),
+          Y = (v) => 14 + ((hi - v) * (base - 14)) / span;
+        function stroke(x1, y1, x2, y2, color, width = 1) {
+          ctx.beginPath();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+        for (let i = 0; i < 5; i++) {
+          const y = 14 + (i * (base - 14)) / 4;
+          stroke(0, y, right, y, "#e7eeeb");
+          ctx.fillStyle = "#526b63";
+          ctx.fillText(fmt(hi - (i * span) / 4), right + 8, y + 4, 58);
+        }
+        for (let i = 0; i < (w < 480 ? 3 : 5); i++) {
+          const j = Math.round((i * (bars.length - 1)) / (w < 480 ? 2 : 4));
+          const date = new Date(bars[j].timestamp);
+          const label =
+            data.period === "today"
+              ? date.toLocaleTimeString("sv-SE", {
+                  timeZone: "Europe/Stockholm",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+              : date.toLocaleDateString("sv-SE", {
+                  timeZone: "Europe/Stockholm",
+                  day: "numeric",
+                  month: "short",
+                  ...(data.period.includes("year") ? { year: "2-digit" } : {}),
+                });
+          ctx.fillText(label, Math.max(0, Math.min(right - 38, X(j) - 16)), h - 4);
+        }
+        const path = (values, color, width) => {
+          ctx.beginPath();
+          values.forEach((v, i) => {
+            if (v != null) ctx.lineTo(X(i), Y(v));
+          });
+          ctx.lineWidth = width;
+          ctx.strokeStyle = color;
+          ctx.stroke();
+        };
+        if (!candles) {
+          path(
+            bars.map((b) => b.close),
+            "#00684e",
+            2,
+          );
+          ctx.lineTo(X(bars.length - 1), base + 6);
+          ctx.lineTo(X(0), base + 6);
+          ctx.closePath();
+          const grad = ctx.createLinearGradient(0, 0, 0, base + 6);
+          grad.addColorStop(0, "#43b88a3d");
+          grad.addColorStop(1, "#43b88a04");
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+        bars.forEach((b, i) => {
+          const x = X(i),
+            up = b.close >= b.open,
+            clr = up ? "#00815f" : "#b84439";
+          if (candles) {
+            stroke(x, Y(b.high), x, Y(b.low), clr);
+            stroke(x, Y(b.open), x, Y(b.close) + 0.5, clr, Math.max(1, dx * 0.66));
+          }
+          if (b.totalVolumeTraded > 0)
+            stroke(
+              x,
+              h - 25,
+              x,
+              h - 25 - (40 * b.totalVolumeTraded) / vmax,
+              up ? "#73b99e" : "#d99b93",
+              Math.max(1, dx * 0.72),
+            );
+        });
+        ctx.fillStyle = "#526b63";
+        ctx.fillText("Volym", right + 8, h - 31);
+        path(ma5, "#4868b9", 1.3);
+        path(ma20, "#b1771d", 1.5);
+        const i = cursor ?? bars.length - 1,
+          b = bars[i];
+        if (cursor !== null) {
+          stroke(X(i), 5, X(i), h - 24, "#547569");
+          ctx.fillStyle = "#082f28";
+          ctx.beginPath();
+          ctx.arc(X(i), Y(b.close), 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        text(
+          "cursor",
+          when(b.timestamp) +
+            "   ·   Ö " +
+            fmt(b.open) +
+            "    H " +
+            fmt(b.high) +
+            "    L " +
+            fmt(b.low) +
+            "    S " +
+            fmt(b.close) +
+            "   ·   Volym " +
+            fmt(b.totalVolumeTraded, 0),
+        );
+      }
+      function move(i) {
+        cursor = Math.max(0, Math.min(bars.length - 1, i));
+        draw();
+      }
+      c.onpointermove = (e) =>
+        move(Math.floor(((e.offsetX - 5) * bars.length) / (c.clientWidth - 71)));
+      c.onpointerleave = () => {
+        cursor = null;
+        draw();
+      };
+      c.onkeydown = (e) => {
+        if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+          e.preventDefault();
+          move((cursor ?? bars.length - 1) + (e.key === "ArrowLeft" ? -1 : 1));
+        }
+      };
+      el("line").onclick = el("candle").onclick = (e) => {
+        candles = e.currentTarget.id === "candle";
+        el("line").setAttribute("aria-pressed", String(!candles));
+        el("candle").setAttribute("aria-pressed", String(candles));
+        draw();
+      };
+      window.addEventListener("resize", draw);
+      draw();
+    </script>
+  </body>
+</html>

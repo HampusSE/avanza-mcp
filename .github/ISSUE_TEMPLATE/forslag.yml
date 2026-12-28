@@ -1,0 +1,19 @@
+name: Förslag
+description: Vilken fråga vill du kunna ställa till demot?
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Använd fiktiva bolag och siffror. Lämna aldrig privata uppgifter, loggar eller länkar till panelen i ett ärende.
+  - type: textarea
+    id: need
+    attributes:
+      label: Vad försöker du ta reda på?
+      placeholder: Hur mycket skulle portföljens branschfördelning ändras om jag sålde hälften av Fjällverk B?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Hur skulle du vilja se svaret?
+      description: Ge gärna ett konkret exempel från demot.

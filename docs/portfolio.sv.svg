@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="628" height="201" viewBox="0 0 628 201" role="img" aria-labelledby="title desc" xml:lang="sv">
+  <title id="title">Fjällverk B som andel av demokontot</title>
+  <desc id="desc">Samma 29 820 kr motsvarar 34,7 % av aktierna eller 27,1 % med kassan.</desc>
+  <rect width="628" height="201" rx="8" fill="#13243a"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#f3f7fc">
+    <text x="24" y="33" font-size="17" font-weight="600" fill="#b9c9dd">Fjällverk B  ·  29 820 kr</text>
+    <text x="604" y="33" text-anchor="end" font-size="15" font-weight="600" letter-spacing="1.5" fill="#b9c9dd">DEMOKONTO</text>
+    <g transform="translate(24 74)">
+    <text font-size="20" font-weight="600">Bara aktier</text>
+    <text x="426" text-anchor="end" fill="#b9c9dd" font-size="18">86 024 kr</text>
+    <text x="580" text-anchor="end" font-size="23" font-weight="700" fill="#79e3cc">34,7 %</text>
+    <rect y="15" width="580" height="13" rx="3" fill="#364b65"/>
+    <rect y="15" width="201.06" height="13" rx="3" fill="#66dabc"/>
+  </g>
+  <g transform="translate(24 148)">
+    <text font-size="20" font-weight="600">Med kassan</text>
+    <text x="426" text-anchor="end" fill="#b9c9dd" font-size="18">110 024 kr</text>
+    <text x="580" text-anchor="end" font-size="23" font-weight="700" fill="#79e3cc">27,1 %</text>
+    <rect y="15" width="580" height="13" rx="3" fill="#364b65"/>
+    <rect y="15" width="157.20" height="13" rx="3" fill="#66dabc"/>
+  </g>
+  </g>
+</svg>

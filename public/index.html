@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avanza MCP · Lokal panel</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/panel.css" />
+    <script src="/panel.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Till innehållet</a>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#075843" />
+            <path d="M7 25 16 10h4l-9 15zm8 0 7.5-12.5L30 25h-5l-2.5-4.5-2.7 4.5z" fill="#bbf5d1" />
+          </svg>
+          Avanza MCP
+        </div>
+        <nav aria-label="Huvudmeny">
+          <button data-tab="home" aria-current="page">Översikt</button>
+          <button data-tab="log">Orderjournal</button>
+          <button data-tab="policy">Handelsregler</button>
+        </nav>
+        <div class="actions">
+          <span class="pill" id="environment">Ansluter</span>
+          <button id="pause" class="outline" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M5 3V13M11 3V13"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            Pausa handel
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="content">
+      <div id="error" role="alert" hidden></div>
+      <div id="notice" role="status" hidden></div>
+      <div class="pagehead">
+        <div>
+          <h1 id="title" tabindex="-1">Min portfölj</h1>
+          <p id="subtitle">Ansluter till din lokala session …</p>
+        </div>
+        <div class="actions">
+          <span id="time"></span>
+          <button
+            class="outline square"
+            id="refresh"
+            aria-label="Uppdatera portföljen"
+            title="Uppdatera portföljen"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 5v5h-5M4 19v-5h5M4.6 9a8 8 0 0 1 14.8-1l.6 2M4 14l.6 2a8 8 0 0 0 14.8-1"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <section id="home" class="grid" hidden aria-label="Översikt">
+        <article class="hero wide">
+          <div class="row">
+            <h2>Totalt värde</h2>
+            <span id="account"></span>
+          </div>
+          <div class="total" id="total"></div>
+          <div class="meter" id="assets"></div>
+          <div class="metrics">
+            <div>
+              <p>Innehav</p>
+              <strong id="invested"></strong>
+            </div>
+            <div>
+              <p>Kontanter</p>
+              <strong id="cash"></strong>
+            </div>
+            <div>
+              <p>Köputrymme</p>
+              <strong id="available"></strong>
+            </div>
+          </div>
+        </article>
+        <article class="narrow">
+          <div class="row">
+            <h2>Fördelning</h2>
+            <div class="switch" role="group" aria-label="Visa fördelning">
+              <button id="sectors" aria-pressed="true">Bransch</button>
+              <button id="regions" aria-pressed="false">Region</button>
+            </div>
+          </div>
+          <div class="distribution">
+            <div class="donut">
+              <svg id="ring" viewBox="0 0 120 120" aria-hidden="true"></svg>
+              <div><strong id="count"></strong>innehav</div>
+            </div>
+            <ul id="legend"></ul>
+          </div>
+        </article>
+        <article class="wide tablecard">
+          <div class="row inset">
+            <h2>Innehav</h2>
+            <span class="muted" id="shares"></span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Värdepapper</th>
+                <th>Antal</th>
+                <th class="weight">Andel</th>
+                <th>Värde</th>
+              </tr>
+            </thead>
+            <tbody id="positions"></tbody>
+          </table>
+        </article>
+        <aside class="narrow">
+          <article class="queue">
+            <div class="row">
+              <h2>Att granska</h2>
+              <span id="pending" class="number"></span>
+            </div>
+            <div id="inbox" aria-live="polite"></div>
+          </article>
+          <article>
+            <div class="row">
+              <h2>Dagsgräns</h2>
+              <button class="link" data-tab="policy">Se regler →</button>
+            </div>
+            <div class="budget" id="budget"></div>
+            <div id="spent" class="meter"></div>
+          </article>
+        </aside>
+      </section>
+      <section id="log" hidden aria-label="Orderjournal">
+        <article>
+          <h2>Senaste order</h2>
+          <p>
+            Upp till 50 lokala poster. Tider visas i svensk tid. Kontrollera alltid avslut hos
+            banken vid riktig handel.
+          </p>
+          <div id="records"></div>
+        </article>
+      </section>
+      <section id="policy" hidden aria-label="Handelsregler">
+        <article>
+          <h2>Aktuell session</h2>
+          <dl id="rules"></dl>
+          <p>
+            Du står själv för kostnader, behörigheter och investeringsbeslut. Läs ANSVAR.md och
+            SECURITY.md i projektet. Inga garantier lämnas.
+          </p>
+          <p>
+            Starta om panelen för att byta läge. Vid bankhandel läses gränserna från
+            avanza.local.json. Köp och försäljningar räknas ihop, före avgifter. En paus stoppar nya
+            order men återkallar inga skickade order.
+          </p>
+        </article>
+      </section>
+      <footer><span>Avanza MCP · Fristående från Avanza Bank</span><span id="foot"></span></footer>
+    </main>
+    <dialog aria-labelledby="confirm-title">
+      <h2 id="confirm-title"></h2>
+      <p id="question"></p>
+      <div class="actions">
+        <button id="no" class="outline" autofocus>Avbryt</button
+        ><button id="yes" class="solid">Bekräfta</button>
+      </div>
+    </dialog>
+  </body>
+</html>

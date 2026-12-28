@@ -1,0 +1,11 @@
+{
+  "limits": {
+    "books": [],
+    "sides": ["buy"],
+    "maxOrderSek": 500,
+    "maxDaySek": 1000,
+    "feeReserveSek": 99,
+    "deviationBps": 100
+  },
+  "sectors": {}
+}
