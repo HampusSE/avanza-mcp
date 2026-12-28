@@ -96,7 +96,8 @@ test("Exempelklienten och båda språkversionerna visar samma värden och diagra
       const ratio = p.valueOre / amount;
       const share = (ratio * 100).toFixed(1).replace(".", en ? "." : ",") + (en ? "%" : " %");
       assert.ok(svg.includes('width="' + (ratio * 580).toFixed(2) + '"'));
-      for (const text of [readme, svg, out]) assert.ok(text.includes(share), share);
+      const intro = readme.split("![")[0]!;
+      for (const text of [intro, svg, out]) assert.ok(text.includes(share), share);
     }
     for (const amount of [p.valueOre, p.holdingsOre, p.totalOre]) {
       const value =

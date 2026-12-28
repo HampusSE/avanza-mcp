@@ -6,7 +6,7 @@ Give your AI assistant a way to look up Swedish stocks, compare company reports 
 
 **[Try it without an account](#try-it-without-an-account)** · [Tools](docs/verktyg.md) · [Client setup](docs/klienter.md) · [Security](SECURITY.md) (guides in Swedish)
 
-**How much of my account is in Fjällverk B?** That depends on whether you include the 24,000 SEK in cash. Here’s the difference on the fictional demo account.
+**How much of my account is in Fjällverk B?** In the demo, this fictional stock makes up **34.7%** of the stock portfolio. Include the 24,000 SEK in cash and it makes up **27.1%** of the whole account.
 
 ![Fjällverk B is worth 29,820 SEK. That is 34.7% of the shares or 27.1% of the entire demo account.](docs/portfolio.en.svg)
 

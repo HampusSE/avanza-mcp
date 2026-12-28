@@ -6,7 +6,7 @@ Låt din AI-assistent hämta kurser, jämföra bolagsrapporter och räkna på in
 
 **[Prova utan konto](#prova-utan-konto)** · [Verktyg](docs/verktyg.md) · [Koppla in en klient](docs/klienter.md) · [Säkerhet](SECURITY.md)
 
-**Hur stor del av mitt konto är Fjällverk B?** Det beror på om du räknar med de 24 000 kronorna i kassan. Så här ser det ut på det fiktiva demokontot.
+**Hur stor del av mitt konto är Fjällverk B?** På demokontot står det påhittade bolaget för **34,7 %** av aktiernas värde. Räknar du med de 24 000 kronorna i kassan blir andelen **27,1 %**.
 
 ![Fjällverk B är värt 29 820 kr. Det är 34,7 % av aktierna och 27,1 % av hela demokontot.](docs/portfolio.sv.svg)
 
