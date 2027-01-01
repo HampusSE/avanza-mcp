@@ -42,6 +42,8 @@ Via [MCPMarket](https://mcpmarket.com/server/avanza) hittade jag [AnteWalls Avan
 
 Det går alldeles utmärkt att hämta gårdagens kurs för en sekund sedan.
 
+> **[Seeberg Terminal](https://github.com/HampusSE/seeberg-terminal-desktop)** är min Windows-app för aktieanalys och simulerad handel. När du hämtar en kurs via Avanza MCP visar appen **Senaste avslut** och **Hämtad** bredvid varandra. [Se hur appen anropar `stock_quote`](https://github.com/HampusSE/seeberg-terminal-desktop/blob/v1.0.0/market-link.mjs#L66-L81).
+
 ## Vad är MCP?
 
 [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) är en standard som låter en AI-klient upptäcka och använda verktyg. Frågar du vad Volvo B står i kan assistenten slå upp rätt aktieslag och visa pris, valuta och tidpunkt för det senaste avslutet.

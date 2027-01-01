@@ -42,6 +42,8 @@ I found [AnteWall’s Avanza MCP](https://github.com/AnteWall/avanza-mcp) throug
 
 A quote fetched a second ago can still be yesterday’s price.
 
+> **[Seeberg Terminal](https://github.com/HampusSE/seeberg-terminal-desktop/blob/main/README.en.md)** is my Windows app for stock analysis and paper trading. When you fetch a quote through Avanza MCP, the app shows the time of the last trade (**Senaste avslut**) alongside the time it fetched the quote (**Hämtad**). [See how the app calls `stock_quote`](https://github.com/HampusSE/seeberg-terminal-desktop/blob/v1.0.0/market-link.mjs#L66-L81).
+
 ## What is MCP?
 
 [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) lets an AI client discover and call tools. Ask for the price of Volvo B and the client can identify the share class, then fetch the last trade, currency and timestamp. That gives you a way to check how old the price is.
